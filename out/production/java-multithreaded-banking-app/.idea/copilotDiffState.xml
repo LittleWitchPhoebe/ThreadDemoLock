@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/testMutiThread.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/testMutiThread.java" />
+              <option name="originalContent" value="import java.util.concurrent.ExecutorService;&#10;import java.util.concurrent.Executors;&#10;&#10;public class testMutiThread {&#10;&#10;    static class Account {&#10;        private int balance = 0;&#10;&#10;        public void deposit(int amount) {&#10;            balance += amount;&#10;        }&#10;&#10;        public int getBalance() {&#10;            return balance;&#10;        }&#10;    }&#10;&#10;    public static void main(String[] args) throws InterruptedException {&#10;        Account account = new Account();&#10;        int threadCount = 100;&#10;        int loopCount = 1000;&#10;&#10;        ExecutorService executor = Executors.newFixedThreadPool(threadCount);&#10;&#10;        for (int i = 0; i &lt; threadCount; i++) {&#10;            executor.submit(() -&gt; {&#10;                for (int j = 0; j &lt; loopCount; j++) {&#10;                    account.deposit(1);&#10;                }&#10;            });&#10;        }&#10;&#10;        executor.shutdown();&#10;        while (!executor.isTerminated()) {&#10;            Thread.sleep(10);&#10;        }&#10;&#10;        System.out.println(&quot;Final balance: &quot; + account.getBalance());&#10;        System.out.println(&quot;Expected:      &quot; + (threadCount * loopCount));&#10;    }&#10;}&#10;" />
+              <option name="updatedContent" value="import java.util.concurrent.ExecutorService;&#10;import java.util.concurrent.Executors;&#10;&#10;public class testMutiThread {&#10;&#10;    static class Account {&#10;        private int balance = 0;&#10;&#10;        public void deposit(int amount) {&#10;            balance += amount;&#10;        }&#10;&#10;        public int getBalance() {&#10;            return balance;&#10;        }&#10;    }&#10;&#10;    public static void main(String[] args) throws InterruptedException {&#10;        Account account = new Account();&#10;        int threadCount = 100;&#10;        int loopCount = 1000;&#10;&#10;        ExecutorService executor = Executors.newFixedThreadPool(threadCount);&#10;&#10;        for (int i = 0; i &lt; threadCount; i++) {&#10;            executor.submit(() -&gt; {&#10;                for (int j = 0; j &lt; loopCount; j++) {&#10;                    account.deposit(1);&#10;                }&#10;            });&#10;        }&#10;&#10;        executor.shutdown();&#10;        while (!executor.isTerminated()) {&#10;            Thread.sleep(10);&#10;        }&#10;&#10;        System.out.println(&quot;Final balance: &quot; + account.getBalance());&#10;        System.out.println(&quot;Expected:      &quot; + (threadCount * loopCount));&#10;    }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
